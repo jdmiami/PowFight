@@ -14,3 +14,15 @@ Format: 1080×1920 vertical, 30 fps, 180 frames, exactly 6.000 s.
 ## Build
 
 `./build.sh` renders `scene.html` frame-by-frame with Playwright, synthesizes `sfx.py`, and muxes `pearl-appraiser.mp4` with ffmpeg (~1 min).
+
+## v2 (current): AI-generated shots
+
+`v2/pearl-appraiser-v2.mp4` replaces the canvas version. Keyframes come from FLUX.1 Krea / Kontext (`v2/keys/`), are animated with Wan 2.2 image-to-video and first/last-frame (`v2/clips/`), then `v2/edit.py` re-times, crops, interpolates (16→48 fps), upscales to 1080×1920 and captions them. `v2/build.sh` rebuilds it (~2 min).
+
+| Out time | Source | Notes |
+|---|---|---|
+| 0.00–2.00 | `a_smile` | He leans in and smiles; glint at 1.10–1.6 s; digital push toward the pearl from 0.9 s. |
+| 2.00–3.05 | `b_open` | Macro pearl; seam appears ~2.45 s and opens into the eye by 3.0 s. |
+| 3.05–4.00 | `b2_blink` | Eye holds, blinks 3.50–3.72 s, then stares up at him. |
+| 4.00–5.45 | `c_react` (patched) | Whip pull-back (4.0–4.2 s, motion-blurred); jaw drops (hit at 4.12 s); monocle pops at 4.33 s, lands 4.60 s; hands slap cheeks 4.74 s. |
+| 5.45–6.00 | `d_stare` | He and the pearl stare at each other; caption clears at 5.70 s. |
